@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 x = np.array([1, 2, 3, 4, 5])
 y = np.array([3, 5, 7, 9, 11])
@@ -43,11 +44,20 @@ class CustomLinearRegression:
             loss_history.append(self.calculate_loss(x, y))
         return loss_history
 
-model = CustomLinearRegression(0, 0)
+learning_rates = [0.001, 0.01, 0.03, 0.1]
 
-history = model.fit(x, y, 0.01, 2000)
+for rate in learning_rates:
+    model = CustomLinearRegression(0, 0)
 
-print("Weight:", model.weight)
-print("Bias:", model.bias)
-print("Loss:", model.calculate_loss(x, y))
-print("Predictions:", model.predict(x))
+    history = model.fit(x, y, rate, 100)
+
+    print("Weight:", model.weight)
+    print("Bias:", model.bias)
+    print("Loss:", model.calculate_loss(x, y))
+    print("Predictions:", model.predict(x))
+
+    plt.plot(history)
+    plt.xlabel("Epoch")
+    plt.ylabel("Mean Squared Error")
+    plt.title("Model Training Loss")
+    plt.show()
