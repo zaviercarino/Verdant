@@ -25,7 +25,29 @@ class CustomLinearRegression:
         gradient = 2 * np.mean(weighted_errors)
         return gradient
 
-model = CustomLinearRegression(2, 1)
-print(model.predict(x))
-print(model.calculate_loss(x, y))
-print(model.calculate_gradient(x))
+    def calculate_bias_gradient(self, x, y):
+        predictions = self.predict(x)
+        errors = predictions - y
+        return (sum(errors) / len(errors)) * 2
+
+    def train_step(self, x, y, learning_rate):
+        weight_gradient = self.calculate_gradient(x, y)
+        bias_gradient = self.calculate_bias_gradient(x, y)
+        self.weight -= weight_gradient * learning_rate
+        self.bias -= bias_gradient * learning_rate
+
+    def fit(self, x, y, learning_rate, epochs):
+        loss_history = []
+        for i in range(epochs):
+            self.train_step(x, y, learning_rate)
+            loss_history.append(self.calculate_loss(x, y))
+        return loss_history
+
+model = CustomLinearRegression(0, 0)
+
+history = model.fit(x, y, 0.01, 2000)
+
+print("Weight:", model.weight)
+print("Bias:", model.bias)
+print("Loss:", model.calculate_loss(x, y))
+print("Predictions:", model.predict(x))
