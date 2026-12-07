@@ -13,29 +13,23 @@ class StandardScaler:
         self.stds = None
 
     def fit(self, x):
-        # Calculate and store feature means
-        # Calculate and store feature standard deviations
-        self.means = np.mean(X, axis=0)
-        self.stds = np.std(X, axis=0)
+        self.means = np.mean(x, axis=0)
+        self.stds = np.std(x, axis=0)
+        self.stds[self.stds == 0] = 1
 
     def transform(self, x):
-        # Standardize x using the stored statistics
-        # Return the standardized array
-        return x - self.means
+        return (x - self.means)/self.stds
 
     def fit_transform(self, x):
-        # Call fit
-        # Call transform and return the result
-        fitted = self.fit(x)
-        return self.transform(fitted)
+        self.fit(x)
+        return self.transform(x)
 
-scaler = StandardScaler()
+if __name__ == "__main__":
+    scaler = StandardScaler()
 
-scaled_X = scaler.fit_transform(X)
+    split_index = int(len(X) * 0.8)
 
-print(scaler.means)
-print(scaler.stds)
-print(scaled_X)
-
-print(np.mean(scaled_X, axis=0))
-print(np.std(scaled_X, axis=0))
+    X_train = X[:split_index]
+    X_test = X[split_index:]
+    X_train_scaled = scaler.fit_transform(X_train)
+    X_test_scaled = scaler.transform(X_test)

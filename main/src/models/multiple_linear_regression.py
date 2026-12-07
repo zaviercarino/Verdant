@@ -50,10 +50,11 @@ class MultipleLinearRegression:
             loss_history.append(self.calculate_loss(x, y))
         return loss_history
 
-model = MultipleLinearRegression(np.array([2.0, 3.0]), 1.0)
-
-history = model.fit(X, y, 0.01, 5000)
-
-print(model.weights)
-print(model.bias)
-print(model.calculate_loss(X, y))
+if __name__ == "__main__":
+    model = MultipleLinearRegression(np.array([2.0, 3.0]), 1.0)
+    
+    history = model.fit(X, y, 0.01, 5000)
+    
+    print(model.weights)
+    print(model.bias)
+    print(model.calculate_loss(X, y))
