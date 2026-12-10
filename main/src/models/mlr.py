@@ -43,12 +43,30 @@ class MultipleLinearRegression:
             loss_history.append(self.calculate_mse(x, y))
         return loss_history
 
+class FeatureScaler:
+
+    def __init__(self):
+        self.means = None
+        self.std = None
+
+    def fit(self, x):
+        self.means = np.mean(x, axis=0)
+        self.std = np.std(x, axis=0)
+
+        self.std[self.std == 0] = 1
+
+    def transform(self, x):
+        return (x - self.means) / self.std
+    
 MLR = MultipleLinearRegression(np.array([-0.02, 0.005, 1.0, 12.0]), -0.22)
-print("Initial MSE:", MLR.calculate_mse(X, Y))
+scaler = FeatureScaler()
+scaler.fit(X)
 
-history = MLR.fit(X, Y, 0.00005, 1000)
+X_scaled = scaler.transform(X)
 
-print("Final MSE:", MLR.calculate_mse(X, Y))
-print("Final weights:", MLR.weights)
-print("Final bias:", MLR.bias)
-print("History length:", len(history))
+print(X_scaled)
+print(np.mean(X_scaled, axis=0))
+print(np.std(X_scaled, axis=0))
+
+X_new = np.array([[30, 70, 80, 1]])
+print(scaler.transform(X_new))
