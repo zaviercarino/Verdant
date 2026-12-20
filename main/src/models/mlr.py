@@ -58,15 +58,13 @@ class FeatureScaler:
     def transform(self, x):
         return (x - self.means) / self.std
     
-MLR = MultipleLinearRegression(np.array([-0.02, 0.005, 1.0, 12.0]), -0.22)
+MLR = MultipleLinearRegression(np.zeros(X.shape[1]), 0.0)
 scaler = FeatureScaler()
 scaler.fit(X)
+print(MLR.calculate_mse(X, Y))
 
 X_scaled = scaler.transform(X)
-
-print(X_scaled)
-print(np.mean(X_scaled, axis=0))
-print(np.std(X_scaled, axis=0))
-
-X_new = np.array([[30, 70, 80, 1]])
-print(scaler.transform(X_new))
+MLR.fit(X_scaled, Y, 0.01, 1000)
+print(MLR.weights, MLR.bias)
+print(MLR.predict(X_scaled))
+print(MLR.calculate_mse(X_scaled, Y))
