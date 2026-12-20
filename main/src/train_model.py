@@ -61,8 +61,12 @@ def train_and_evaluate_custom(trial_name):
     X_test_scaled = var_scaler.transform(X_test)
 
     MLR = MultipleLinearRegression(np.zeros(X_train.shape[1]), 0.0)
-    print(MLR.calculate_mse(X_train_scaled, Y_train))
     loss_history = MLR.fit(X_train_scaled, Y_train, 0.01, 1000)
-    print(MLR.calculate_mse(X_train_scaled, Y_train))
+
+    test_sample_predictions = MLR.predict(X_test_scaled)
+    test_mae = np.mean(np.abs(Y_test - test_sample_predictions))
+
+    baseline_predictions = X_test[:, 2]
+    baseline_mae = np.mean(np.abs(Y_test - baseline_predictions))
 
 train_and_evaluate_custom("Trial_One_Data")
