@@ -1,9 +1,10 @@
 import pandas as pd
+import numpy as np
+
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error
 from prepare_ml_data import create_new_ml_dataset
-
-import numpy as np
+from models.mlr import MultipleLinearRegression, FeatureScaler
 
 def train_and_evaluate(trial_name):
     dataset = create_new_ml_dataset(trial_name)
@@ -44,6 +45,24 @@ def train_and_evaluate(trial_name):
 
     return model, mae
 
-# train_and_evaluate("TrialDataTwo")
-# train_and_evaluate("TrialDataThree")
-# train_and_evaluate("TrialDataFour")# 
+def train_and_evaluate_custom(trial_name):
+    dataset = create_new_ml_dataset(trial_name)
+
+    split_index = int(len(dataset.x) * 0.8)
+    X_train = dataset.x.iloc[:split_index].to_numpy(dtype="float")
+    X_test = dataset.x.iloc[split_index:].to_numpy(dtype="float")
+    Y_train = dataset.y.iloc[:split_index].to_numpy(dtype="float")
+    Y_test = dataset.y.iloc[split_index:].to_numpy(dtype="float")
+    
+    var_scaler = FeatureScaler()
+    var_scaler.fit(X_train)
+
+    X_train_scaled = var_scaler.transform(X_train)
+    X_test_scaled = var_scaler.transform(X_test)
+
+    MLR = MultipleLinearRegression(np.zeros(X_train.shape[1]), 0.0)
+    print(MLR.calculate_mse(X_train_scaled, Y_train))
+    loss_history = MLR.fit(X_train_scaled, Y_train, 0.01, 1000)
+    print(MLR.calculate_mse(X_train_scaled, Y_train))
+
+train_and_evaluate_custom("Trial_One_Data")
