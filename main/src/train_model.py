@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 
+from pathlib import Path
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error
 from prepare_ml_data import create_new_ml_dataset
@@ -23,7 +24,6 @@ def train_and_evaluate(trial_name):
     # Make predictions about what the next value is using previous data
     predictions = model.predict(x_test)
     mae = mean_absolute_error(y_test, predictions)
-    print("MAE:", mae)
 
     # Calculate result accuracy
     results = x_test.copy()
@@ -33,15 +33,11 @@ def train_and_evaluate(trial_name):
 
     baseline_predictions = x_test["Moisture"]
     baseline_mae = mean_absolute_error(y_test, baseline_predictions)
-    print("Baseline MAE:", baseline_mae)
 
     xtrain_water_event_count = x_train["Watered_Next_Hour"].sum()
     xtest_water_event_count = x_test["Watered_Next_Hour"].sum()
 
     model_coefficients = dict(zip(dataset.x.columns, model.coef_))
-    
-    print("Coefficients:", model_coefficients) 
-    print("Intercept:", model.intercept_)
 
     return model, mae
 
@@ -69,4 +65,43 @@ def train_and_evaluate_custom(trial_name):
     baseline_predictions = X_test[:, 2]
     baseline_mae = np.mean(np.abs(Y_test - baseline_predictions))
 
-train_and_evaluate_custom("Trial_One_Data")
+    return MLR, test_mae, baseline_mae
+
+def compare_models(trial_name):
+    custom_mlr, custom_mae, baseline_mae = train_and_evaluate_custom(trial_name)
+    scikit_model, scikit_mae = train_and_evaluate(trial_name)
+
+    improvement = (baseline_mae - custom_mae)/baseline_mae * 100
+    abs_difference = np.abs(scikit_mae - custom_mae)
+
+    return {
+                "Trial" : trial_name,
+                "Baseline_MAE" : baseline_mae,
+                "Custom_MAE": custom_mae,
+                "Sklearn_MAE": scikit_mae,
+                "Improvement_Percent": improvement,
+                "Model_Difference": abs_difference
+           }
+
+def run_experiments():
+    trials = {
+        "Trial_One_Data",
+        "Trial_Two_Data",
+        "Trial_Three_Data",
+        "Trial_Four_Data"
+    }
+
+    results = []
+    for trial in trials:
+        results.append(compare_models(trial))
+    results_df = pd.DataFrame(results)
+
+    results_dir = Path(__file__).resolve().parent.parent / "data" / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    results_df.to_csv(
+        results_dir / "model_comparison.csv",
+        index=False
+    )
+
+# print(compare_models("Trial_One_Data"))
+run_experiments()
