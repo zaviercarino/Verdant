@@ -103,5 +103,9 @@ def run_experiments():
         index=False
     )
 
+def analyze_experiments(csv):
+    df = pd.read_csv(csv)
+    return df.mean(numeric_only=True)
+
 # print(compare_models("Trial_One_Data"))
 run_experiments()
