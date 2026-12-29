@@ -110,10 +110,22 @@ def analyze_experiments(csv):
 
 def visualize_experiments(csv):
     df = pd.read_csv(csv)
-    plt.bar(df["Trial"], df["Custom_MAE"])
-    plt.title("Custom MLR Performance Across Trials")
+
+    x = np.arange(len(df))
+    width = 0.25
+
+    plt.bar(x - width, df["Baseline_MAE"], width=width, label="Baseline")
+    plt.bar(x, df["Custom_MAE"], width=width, label="Custom MLR")
+    plt.bar(x + width, df["Sklearn_MAE"], width=width, label="Scikit-learn")
+
+    plt.xticks(x, df["Trial"])
+
+    plt.title("Model Performance Across Simulation Trials")
     plt.xlabel("Simulation Trial")
     plt.ylabel("Mean Absolute Error")
+
+    plt.legend()
+    plt.tight_layout()
     plt.show()
     
 results_path = Path(__file__).resolve().parent.parent / "data" / "results" / "model_comparison.csv"
