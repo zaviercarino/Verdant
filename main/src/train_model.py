@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 
 from pathlib import Path
 from sklearn.linear_model import LinearRegression
@@ -107,5 +108,14 @@ def analyze_experiments(csv):
     df = pd.read_csv(csv)
     return df.mean(numeric_only=True)
 
-# print(compare_models("Trial_One_Data"))
-run_experiments()
+def visualize_experiments(csv):
+    df = pd.read_csv(csv)
+    plt.bar(df["Trial"], df["Custom_MAE"])
+    plt.title("Custom MLR Performance Across Trials")
+    plt.xlabel("Simulation Trial")
+    plt.ylabel("Mean Absolute Error")
+    plt.show()
+    
+results_path = Path(__file__).resolve().parent.parent / "data" / "results" / "model_comparison.csv"
+
+visualize_experiments(results_path)
