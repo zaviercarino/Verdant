@@ -108,7 +108,7 @@ def analyze_experiments(csv):
     df = pd.read_csv(csv)
     return df.mean(numeric_only=True)
 
-def visualize_experiments(csv):
+def visualize_experiments(csv, path):
     df = pd.read_csv(csv)
 
     x = np.arange(len(df))
@@ -126,8 +126,14 @@ def visualize_experiments(csv):
 
     plt.legend()
     plt.tight_layout()
+    plt.savefig(path, dpi=300, bbox_inches="tight")
     plt.show()
     
 results_path = Path(__file__).resolve().parent.parent / "data" / "results" / "model_comparison.csv"
+results_data_path = Path(__file__).resolve().parent.parent / "figures"
+results_data_path.mkdir(parents=True, exist_ok=True)
 
-visualize_experiments(results_path)
+visualize_experiments(
+    results_path,
+    results_data_path / "model_comparison.png"
+)
