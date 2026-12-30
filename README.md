@@ -2,38 +2,53 @@
 
 <div align="center">
 
-### Intelligent Soil Moisture Prediction
+### Machine Learning for Soil Moisture Forecasting
 
-**A lightweight machine-learning system for environmental simulation, time-series forecasting, and predictive soil monitoring.**
+**A software-based machine-learning platform for environmental simulation, time-series forecasting, and comparative model evaluation.**
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-Numerical_Computing-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Engineering-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-Simulation-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine_Learning-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=for-the-badge)
 
-![Status](https://img.shields.io/badge/STATUS-ACTIVE_DEVELOPMENT-2EA44F?style=flat-square)
-![Stage](https://img.shields.io/badge/PHASE-ML_MODELING-228B22?style=flat-square)
+![Status](https://img.shields.io/badge/STATUS-COMPLETE-2EA44F?style=flat-square)
+![Version](https://img.shields.io/badge/VERSION-1.0-228B22?style=flat-square)
 ![Data](https://img.shields.io/badge/DATA-SYNTHETIC-6B7280?style=flat-square)
 
 *Simulate. Analyze. Predict.*
 
----
-
 </div>
+
+---
 
 ## 🌿 Overview
 
-**Verdant** is an experimental machine-learning project exploring how environmental conditions and historical measurements can be used to predict soil moisture levels.
+**Verdant** is an independent machine-learning project investigating whether environmental conditions and historical measurements can be used to accurately forecast soil moisture.
 
-The system combines a custom-built environmental simulator, a time-series data processing pipeline, and lightweight regression models to investigate whether machine learning can outperform simpler forecasting approaches.
+The system combines a configurable environmental simulator, a time-series data processing pipeline, and a custom multiple linear regression algorithm implemented from scratch using NumPy.
 
-Rather than relying on preexisting datasets, Verdant generates controlled synthetic environmental data, allowing experiments across different temperatures, humidity levels, watering schedules, and initial soil conditions.
+Verdant evaluates its custom implementation against both scikit-learn's linear regression model and a persistence forecasting baseline across four controlled simulation trials.
 
-The long-term objective is to transition from software simulation to a physical monitoring system using a **Raspberry Pi Pico 2**.
+The project was developed to explore the mathematical foundations of machine learning, numerical computing, data engineering, and reproducible software experimentation.
 
-> **Core Research Question**
->
-> Can a lightweight machine-learning model accurately predict future soil moisture levels using historical measurements and environmental conditions, and can it outperform a simple statistical baseline?
+### Research Question
+
+> Can a lightweight machine-learning model predict next-hour soil moisture using environmental measurements and historical moisture values more accurately than a persistence forecasting baseline?
+
+### Key Results
+
+| Metric | Result |
+|---|---:|
+| Mean persistence baseline MAE | 0.512647 |
+| Mean custom regression MAE | 0.057912 |
+| Mean scikit-learn regression MAE | 0.058291 |
+| Mean error reduction across trials | **87.63%** |
+| Mean absolute MAE difference between implementations | 0.000507 |
+
+The custom regression model achieved substantially lower prediction error than the persistence baseline while closely matching the performance of scikit-learn.
+
+These results are limited to simulated environmental data.
 
 ---
 
@@ -41,230 +56,397 @@ The long-term objective is to transition from software simulation to a physical 
 
 | Feature | Description |
 |---|---|
-| 🌡️ Environmental Simulation | Generates temperature, humidity, and moisture data 
-| 💧 Watering Simulation | Supports configurable watering schedules and amounts 
-| 📊 Data Engineering | Processes raw time-series measurements into ML-ready datasets
-| 🧠 Linear Regression | Trains a supervised model to predict future soil moisture 
-| 📉 Error Evaluation | Evaluates predictions using Mean Absolute Error
-| 📏 Baseline Comparison | Compares ML predictions against persistence forecasting
-| 📈 Model Visualization | Visualizes predictions and forecasting errors
+| Environmental Simulation | Configurable hourly temperature, humidity, and soil moisture generation |
+| Watering Simulation | Custom watering schedules and quantities |
+| Reproducibility | Seeded stochastic environmental simulations |
+| Data Engineering | Raw data processing, feature engineering, and dataset generation |
+| Custom Machine Learning | Multiple linear regression implemented from scratch using NumPy |
+| Gradient Descent | Custom weight and bias gradient calculations and iterative optimization |
+| Feature Standardization | Reusable feature scaler with zero-variance handling |
+| Benchmarking | Comparison against scikit-learn and persistence forecasting |
+| Automated Experiments | Multi-trial training, evaluation, and CSV export |
+| Data Visualization | Comparative model performance figures using Matplotlib |
+| Automated Testing | Pytest-based simulation validation |
 
 ---
 
 ## 🏗️ System Architecture
 
-```text
-                 🌱 VERDANT
-                      │
-          ┌───────────▼───────────┐
-          │Environmental Simulator│
-          │                       │
-          │  • Temperature        │
-          │  • Humidity           │
-          │  • Soil Moisture      │
-          │  • Watering Events    │
-          └───────────┬───────────┘
-                      │
-                      ▼
-             Raw Time-Series Data
-                      │
-          ┌───────────▼───────────┐
-          │   Data Processing     │
-          │                       │
-          │  • Moisture Changes   │
-          │  • Rolling Averages   │
-          │  • Feature Selection  │
-          │  • Target Creation    │
-          └───────────┬───────────┘
-                      │
-                      ▼
-              ML-Ready Dataset
-                      │
-          ┌───────────▼───────────┐
-          │ Chronological Split   │
-          │                       │
-          │    80% Training       │
-          │    20% Testing        │
-          └───────────┬───────────┘
-                      │
-                      ▼
-          ┌───────────────────────┐
-          │  Linear Regression    │
-          │                       │
-          │  Model Training       │
-          │  Future Prediction    │
-          └───────────┬───────────┘
-                      │
-                      ▼
-          ┌───────────────────────┐
-          │   Model Evaluation    │
-          │                       │
-          │  • MAE                │
-          │  • Baseline Comparison│
-          │  • Error Analysis     │
-          └───────────────────────┘
+```mermaid
+flowchart TD
+    A[Environmental Simulator] --> B[Raw Time-Series Data]
+    B --> C[Data Processing]
+    C --> D[ML Dataset Preparation]
+    D --> E[Chronological 80/20 Split]
+
+    E --> F[Feature Standardization]
+    F --> G[Custom Multiple Linear Regression]
+
+    E --> H[Scikit-learn Linear Regression]
+    E --> I[Persistence Baseline]
+
+    G --> J[Model Evaluation]
+    H --> J
+    I --> J
+
+    J --> K[Multi-Trial Experiments]
+    K --> L[CSV Results]
+    L --> M[Statistical Analysis]
+    L --> N[Matplotlib Visualization]
 ```
 
-The architecture is designed to support experimentation with multiple prediction algorithms without requiring significant changes to the simulation or preprocessing pipeline.
+The pipeline separates environmental simulation, dataset preparation, model training, and experimental evaluation into distinct components.
+
+This structure allows different forecasting methods to be evaluated using the same underlying observations and experimental conditions.
 
 ---
 
 ## 🔬 Environmental Simulation
 
-Verdant's custom simulation engine generates hourly environmental measurements using configurable parameters.
+Verdant generates synthetic hourly environmental measurements using a configurable simulation engine.
 
-### Simulation Inputs
+### Simulation Parameters
 
 | Parameter | Description |
 |---|---|
 | `initial_moisture` | Starting soil moisture level |
-| `trial_hours` | Duration of the simulation |
+| `trial_hours` | Simulation duration in hours |
 | `temperature` | Baseline environmental temperature |
 | `humidity` | Baseline relative humidity |
-| `watering_hours` | Hours when watering occurs |
+| `watering_hours` | Scheduled watering events |
 | `watering_amount` | Moisture added during watering |
 | `trial_seed` | Random seed for reproducibility |
 
-### Environmental Modeling
+### Temperature Modeling
 
-**Temperature**
+Daily temperature fluctuations are represented using a sinusoidal function with stochastic variation.
 
-Daily temperature fluctuations are modeled using a sinusoidal function:
-
-\[
+$$
 T(t)=T_{base}+3\sin\left(\frac{2\pi(t-8)}{24}\right)+\epsilon_T
-\]
+$$
 
-**Humidity**
+### Humidity Modeling
 
-Humidity varies throughout the day using an inverse sinusoidal pattern:
+Humidity follows an inverse sinusoidal pattern.
 
-\[
+$$
 H(t)=H_{base}-8\sin\left(\frac{2\pi(t-8)}{24}\right)+\epsilon_H
-\]
+$$
 
-**Moisture Loss**
+### Soil Moisture Modeling
 
-The simulation uses an empirical moisture-loss equation:
+Hourly moisture loss is calculated using a simplified environmental relationship:
 
-\[
+$$
 L=0.15+0.02(T-20)+0.005(60-H)+\epsilon
-\]
+$$
 
 Where:
 
-- \(T\) represents temperature.
-- \(H\) represents relative humidity.
-- \(\epsilon\) introduces stochastic variation.
-- \(L\) represents simulated moisture loss.
+- $T$ represents environmental temperature.
+- $H$ represents relative humidity.
+- $\epsilon$ represents stochastic variation.
+- $L$ represents simulated hourly moisture loss.
 
-These equations are simplified assumptions for generating synthetic datasets, not validated physical models of soil evaporation.
+Watering events introduce additional moisture according to a configurable schedule.
+
+These equations are designed to generate controlled synthetic datasets rather than accurately reproduce the full physical behavior of real soil systems.
 
 ---
 
-## 🧠 Machine Learning Pipeline
+## 📊 Data Engineering
 
-Verdant currently uses **Scikit-learn's Linear Regression** as its first predictive model.
+Raw simulation measurements are processed into structured datasets suitable for supervised machine learning.
 
-### 01 — Feature Engineering
+The preprocessing pipeline includes:
 
-Raw simulation measurements are transformed into structured machine-learning inputs.
+- Hourly moisture changes.
+- Three-hour rolling averages of moisture.
+- Environmental measurements.
+- Watering event information.
+- Next-hour target generation.
+- Removal of observations without a corresponding prediction target.
 
-Engineered features include:
+### Model Features
 
-- Hourly moisture changes
-- Rolling three-hour moisture-change averages
-- Historical moisture measurements
-- Environmental measurements
-- Watering-related observations
+| Feature | Description |
+|---|---|
+| `Temperature` | Current environmental temperature |
+| `Humidity` | Current relative humidity |
+| `Moisture` | Current soil moisture |
+| `Watered_Next_Hour` | Whether watering is scheduled for the following hour |
 
-The prediction target, `Next_Moisture`, represents soil moisture at the following time step.
+### Prediction Target
 
-### 02 — Time-Series Splitting
+`Next_Moisture` represents soil moisture at the following hourly time step.
 
-Unlike randomly shuffled datasets, Verdant preserves chronological order during model evaluation.
+The model therefore performs one-step-ahead forecasting.
 
-```python
-split_index = int(len(dataset.x) * 0.8)
+The next-hour watering feature assumes that the watering schedule is known before predictions are generated.
 
-x_train = dataset.x.iloc[:split_index]
-x_test = dataset.x.iloc[split_index:]
+---
 
-y_train = dataset.y.iloc[:split_index]
-y_test = dataset.y.iloc[split_index:]
-```
+## 🧠 Custom Machine Learning Implementation
 
-The first 80% of observations are used for training, while the final 20% are reserved for testing.
+A central component of Verdant is its multiple linear regression algorithm, implemented independently using NumPy rather than relying exclusively on existing machine-learning libraries.
 
-This better reflects the forecasting objective: predicting later observations using patterns learned from earlier data.
+### Multiple Linear Regression
 
-### 03 — Model Training
+The model predicts soil moisture using a weighted combination of input features and a bias term.
 
-```python
-from sklearn.linear_model import LinearRegression
+$$
+\hat{y}=b+\sum_{j=1}^{p}w_jx_j
+$$
 
-model = LinearRegression()
+Where:
 
-model.fit(x_train, y_train)
+- $x_j$ represents an input feature.
+- $w_j$ represents its corresponding learned weight.
+- $b$ represents the bias.
+- $\hat{y}$ represents predicted next-hour soil moisture.
 
-predictions = model.predict(x_test)
-```
+### Mean Squared Error
 
-Linear Regression provides an interpretable starting point for investigating relationships between environmental variables and future soil moisture.
+During training, the model minimizes Mean Squared Error:
 
-### 04 — Performance Evaluation
+$$
+J(w,b)=\frac{1}{n}\sum_{i=1}^{n}(\hat{y}_i-y_i)^2
+$$
 
-Verdant currently evaluates prediction accuracy using **Mean Absolute Error (MAE)**.
+### Gradient Calculations
 
-\[
-MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
-\]
+The gradient of the loss function with respect to each weight is calculated as:
 
-```python
-from sklearn.metrics import mean_absolute_error
+$$
+\frac{\partial J}{\partial w_j}
+=
+\frac{2}{n}\sum_{i=1}^{n}(\hat{y}_i-y_i)x_{ij}
+$$
 
-mae = mean_absolute_error(y_test, predictions)
+The bias gradient is calculated as:
 
-print("MAE:", mae)
-```
+$$
+\frac{\partial J}{\partial b}
+=
+\frac{2}{n}\sum_{i=1}^{n}(\hat{y}_i-y_i)
+$$
 
-MAE measures the average absolute prediction error in the target's units.
+### Gradient Descent
 
-Lower values indicate more accurate predictions.
+Model parameters are iteratively updated to minimize prediction error.
 
-### 05 — Baseline Comparison
+$$
+w_j \leftarrow w_j-\alpha\frac{\partial J}{\partial w_j}
+$$
 
-**Next development milestone**
+$$
+b \leftarrow b-\alpha\frac{\partial J}{\partial b}
+$$
 
-A persistence baseline will predict that the next soil moisture measurement equals the current measurement:
+Where $\alpha$ represents the learning rate.
 
-\[
+The implementation includes vectorized predictions, loss calculation, weight and bias gradients, parameter updates, iterative training, and training loss tracking.
+
+### Feature Standardization
+
+Because environmental features have different numerical scales, Verdant implements a reusable feature scaler.
+
+$$
+z=\frac{x-\mu}{\sigma}
+$$
+
+The scaler calculates feature means and standard deviations using training observations exclusively. The same fitted parameters are then applied to testing observations.
+
+Features with zero variance are handled by replacing their standard deviation with one.
+
+### Training Configuration
+
+| Hyperparameter | Value |
+|---|---:|
+| Learning rate | 0.01 |
+| Training epochs | 1,000 |
+| Initial weights | Zero |
+| Initial bias | Zero |
+| Loss function | Mean Squared Error |
+| Optimization | Batch gradient descent |
+| Feature scaling | Standardization |
+
+---
+
+## 📏 Experimental Methodology
+
+### Chronological Train-Test Split
+
+Each simulation trial is divided chronologically:
+
+- **80% training data**
+- **20% testing data**
+
+Observations are not randomly shuffled.
+
+This preserves temporal ordering and allows models to be evaluated on later observations that were not used during training.
+
+### Compared Prediction Methods
+
+| Method | Description |
+|---|---|
+| Persistence Baseline | Predicts that next-hour moisture equals current moisture |
+| Custom MLR | NumPy-based multiple linear regression trained using gradient descent |
+| Scikit-learn MLR | Established linear regression implementation used as a reference |
+
+The persistence baseline is defined as:
+
+$$
 \hat{M}_{t+1}=M_t
-\]
+$$
 
-The Linear Regression model will be evaluated against this baseline on the same held-out observations.
+Comparing against this baseline establishes whether the machine-learning models provide predictive value beyond simply repeating the latest measurement.
 
-This comparison is essential because low prediction error alone does not demonstrate that machine learning offers a meaningful improvement.
+### Evaluation Metric
+
+All prediction methods are evaluated using Mean Absolute Error:
+
+$$
+MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
+$$
+
+MAE measures average absolute prediction error in the target variable's units. Lower values indicate more accurate predictions.
+
+### Relative Improvement
+
+Percentage error reduction against the persistence baseline is calculated as:
+
+$$
+I=\frac{MAE_{baseline}-MAE_{custom}}{MAE_{baseline}}\times100
+$$
+
+### Automated Experimentation
+
+Verdant automates model training and evaluation across four simulation trials.
+
+For each trial, the experiment pipeline records:
+
+- Persistence baseline MAE.
+- Custom regression MAE.
+- Scikit-learn regression MAE.
+- Percentage improvement against the baseline.
+- Absolute MAE difference between regression implementations.
+
+Results are consolidated into a pandas DataFrame and exported to CSV for subsequent analysis.
 
 ---
 
-## 📊 Experimental Evaluation
+## 📈 Experimental Results
 
-The following questions guide Verdant's development:
+### Aggregate Performance
 
-1. How accurately can Linear Regression predict future soil moisture?
-2. Does it outperform a persistence-based forecast?
-3. How does performance change under different environmental conditions?
-4. Can a model trained on one simulation generalize to independently generated trials?
-5. Can the prediction pipeline eventually operate efficiently on resource-constrained hardware?
+The following results represent averages across four simulation trials, with models trained and evaluated separately within each trial.
 
-### Current Results
+| Prediction Method | Mean Test MAE |
+|---|---:|
+| Persistence Baseline | 0.512647 |
+| Scikit-learn Linear Regression | 0.058291 |
+| **Custom Multiple Linear Regression** | **0.057912** |
 
-The initial Linear Regression training and MAE evaluation pipeline has been implemented.
+### Performance Summary
 
-Quantitative performance results are not yet documented here. Baseline comparisons and cross-trial validation are upcoming experiments.
+| Metric | Result |
+|---|---:|
+| Mean per-trial error reduction against baseline | **87.626866%** |
+| Mean absolute MAE difference between regression models | 0.000507 |
+| Number of simulation trials | 4 |
 
-Future results will include model error tables, prediction visualizations, and comparisons across independent trials.
+### Comparative Visualization
+
+![Comparative model performance across simulation trials](figures/model_comparison.png)
+
+*Mean Absolute Error across simulation trials. Lower values indicate better predictive performance.*
+
+### Interpretation
+
+The custom multiple linear regression implementation achieved substantially lower forecasting error than the persistence baseline.
+
+Its performance also closely matched scikit-learn's implementation, providing evidence that the custom gradient descent and feature standardization pipeline successfully learned the underlying simulated relationships.
+
+Although the custom model achieved a marginally lower average MAE, the difference is insufficient to establish that it is generally superior to scikit-learn.
+
+The experimental findings support the project's research hypothesis within the controlled synthetic environment.
+
+---
+
+## 📁 Repository Structure
+
+```text
+Verdant/
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   ├── ml/
+│   └── results/
+│       └── model_comparison.csv
+│
+├── figures/
+│   └── model_comparison.png
+│
+├── src/
+│   ├── simulation.py
+│   ├── data_analysis.py
+│   ├── prepare_ml_data.py
+│   ├── train_model.py
+│   └── models/
+│       └── mlr.py
+│
+├── tests/
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## 🚀 Installation and Usage
+
+### Prerequisites
+
+- Python 3.12
+- pip
+- Git
+
+### Install Dependencies
+
+From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Alternatively, install the primary dependencies directly:
+
+```bash
+python -m pip install numpy pandas scikit-learn matplotlib pytest
+```
+
+### Run the Experiments
+
+With the simulation CSV files available in `data/raw/`, run:
+
+```bash
+python src/train_model.py
+```
+
+The experiment functions train and evaluate both regression implementations, compare their performance against the persistence baseline, and export comparative results.
+
+### Experimental Outputs
+
+```text
+data/results/model_comparison.csv
+figures/model_comparison.png
+```
+
+### Run Automated Tests
+
+```bash
+python -m pytest
+```
 
 ---
 
@@ -274,39 +456,63 @@ Future results will include model error tables, prediction visualizations, and c
 |---|---|
 | Programming | Python |
 | Numerical Computing | NumPy |
-| Data Processing | Pandas |
-| Machine Learning | Scikit-learn |
+| Data Engineering | Pandas |
+| Machine Learning | Custom NumPy implementation, Scikit-learn |
+| Data Visualization | Matplotlib |
 | Automated Testing | Pytest |
-| Development | Visual Studio Code |
+| Development Environment | Visual Studio Code |
 | Version Control | Git / GitHub |
 
 ---
 
 ## ⚠️ Limitations
 
-Verdant is currently a **synthetic-data research prototype**.
+Verdant is a software-only experimental prototype, and its findings should be interpreted within that scope.
 
-Its environmental simulation intentionally simplifies real-world soil dynamics. Physical processes such as drainage, soil composition, plant uptake, and sensor behavior are not yet fully represented.
+- **Synthetic data:** All environmental measurements are generated by a simulator rather than collected from physical sensors.
+- **Simplified environmental relationships:** The simulation does not fully represent soil composition, drainage, plant uptake, or other physical processes.
+- **Known watering schedules:** Predictions assume that next-hour watering events are known in advance.
+- **Within-trial evaluation:** Models are trained and tested separately within each simulation trial. Generalization to entirely unseen environmental trials has not been established.
+- **Limited experimental scale:** Four simulation trials are insufficient to establish broad statistical generalizability.
+- **Linear modeling assumptions:** Multiple linear regression may not adequately capture more complex, nonlinear environmental relationships.
 
-Additionally, evaluating a model on synthetic data generated from known mathematical relationships does not establish its accuracy on real-world measurements.
-
-Future experiments will prioritize:
-
-- Testing on independently generated trials.
-- Comparing performance against simple baselines.
-- Preventing data leakage in time-series features.
-- Evaluating performance under changing conditions.
-- Validating predictions against physical sensor measurements.
+The reported results demonstrate predictive performance under controlled simulation conditions, not validated real-world forecasting accuracy.
 
 ---
 
-## 🌍 Long-Term Vision
+## 🔭 Potential Future Work
 
-Verdant's long-term goal is to bridge software-based predictive modeling and practical embedded environmental monitoring.
+Potential extensions beyond the completed v1.0 scope include:
 
-Potential future applications include intelligent irrigation assistance, low-cost plant monitoring, environmental forecasting, and resource-efficient edge machine learning.
+- Validation using real-world environmental datasets.
+- Cross-trial generalization experiments.
+- Comparison with nonlinear machine-learning algorithms.
+- Additional environmental variables and more realistic soil dynamics.
+- Multi-step moisture forecasting.
+- Expanded automated testing and model diagnostics.
 
-The project is developed with an emphasis on **reproducible experimentation, transparent evaluation, and engineering fundamentals** rather than unsupported performance claims.
+These extensions are not required for the current software-only implementation.
+
+---
+
+## 🎯 Project Objectives
+
+Verdant was developed as an independent technical learning project with an emphasis on understanding and implementing the underlying mechanisms of machine learning.
+
+The project provided practical experience in:
+
+- Object-oriented Python programming.
+- NumPy vectorization and numerical computation.
+- Pandas-based data engineering.
+- Mathematical implementation of supervised learning.
+- Gradient descent and optimization.
+- Feature standardization.
+- Time-series evaluation.
+- Experimental design and benchmarking.
+- Data visualization.
+- Reproducible software development.
+
+Rather than treating machine-learning algorithms as black boxes, Verdant explores their mathematical foundations through direct implementation and comparative experimentation.
 
 ---
 
@@ -314,11 +520,10 @@ The project is developed with an emphasis on **reproducible experimentation, tra
 
 ### 🌱 VERDANT
 
-**From environmental data to intelligent prediction.**
+**From environmental simulation to predictive intelligence.**
 
-*Python • Machine Learning • Environmental Simulation • Embedded Systems*
+*Python • Machine Learning • Numerical Computing • Data Engineering*
 
-**Status: Active Development | November 2026**
-*README.md built with assistance of my best bud, GPT*
+**Version 1.0 | December 2026**
 
 </div>
